@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Ejercicios de relación — Español</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic additions harmonized with Handbook */
+      --positive: #00703c;
+      --positive-container: #e3f2eb;
+      --on-positive-container: #004d29;
+      --error-container: #fbeae7;
+      --on-error-container: #942514;
+      --warning: #946200;
+      --focus: #ffdd00;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --primary-ledge: #091526;
+      --secondary-ledge: #858686;
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-error: 5px solid var(--error);
+      --button-ground: 0 2px 0 var(--primary-ledge);
+      --button-ground-secondary: 0 2px 0 var(--secondary-ledge);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top index bar */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .index-header__meta {
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Page title block */
+    .page-title-block {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      max-width: 65ch;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      margin: 0;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Exercise sections */
+    .exercise-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--on-surface);
+    }
+
+    .exercise-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .exercise-header__titles {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .exercise-instruction {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    /* Exercise layout: sentences + answer bank */
+    .workspace-wrapper {
+      container-type: inline-size;
+    }
+
+    .exercise-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    @container (max-width: 740px) {
+      .exercise-workspace {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+
+    /* Sentence rows */
+    .sentence-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .sentence-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(190px, 240px);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      border-left: 5px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .sentence-row--active {
+      background: var(--surface-container-low);
+      border-left-color: var(--tertiary);
+    }
+
+    .sentence-row--correct {
+      background: var(--positive-container);
+      border-left-color: var(--positive);
+    }
+
+    .sentence-row--incorrect {
+      background: var(--error-container);
+      border-left-color: var(--error);
+    }
+
+    .sentence-row--missing {
+      background: var(--error-container);
+      border-left-color: var(--error);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .sentence-text-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .sentence-text {
+      font-weight: 500;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    .row-feedback {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .row-feedback--correct {
+      color: var(--on-positive-container);
+    }
+
+    .row-feedback--incorrect {
+      color: var(--error);
+    }
+
+    /* Slot button */
+    .match-slot {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 2px dashed var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      font-weight: 400;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .match-slot:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .match-slot--active {
+      border: 2px solid var(--tertiary);
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    .match-slot--filled {
+      border: 2px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    .match-slot--dragover {
+      border: 2px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .match-slot__clear {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .match-slot:hover .match-slot__clear {
+      color: var(--on-surface);
+    }
+
+    .match-slot:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Answer bank */
+    .bank-panel {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .bank-panel__heading {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .option-chip {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .option-chip:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .option-chip:active {
+      transform: translateY(1px);
+    }
+
+    .option-chip--used {
+      background: var(--surface-container);
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    .option-chip--used:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .option-chip__assigned {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 var(--space-xs);
+      background: var(--on-surface-variant);
+      color: var(--background);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .option-chip:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Action buttons */
+    .exercise-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .button {
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .button:hover {
+      background: var(--tertiary);
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+    }
+
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Result inset callout */
+    .inset-result {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .inset-result--positive {
+      border-left: var(--inset-rule-positive);
+      background: var(--positive-container);
+    }
+
+    .inset-result--error {
+      border-left: var(--inset-rule-error);
+      background: var(--surface-container-low);
+    }
+
+    .inset-result__title {
+      margin: 0;
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inset-result__detail {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .inset-result[hidden] {
+      display: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .sentence-row {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+      .match-slot {
+        grid-column: 1 / -1;
+      }
+      .bank-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <div class="index-header">
+      <span>Ejercicios de relación · Español</span>
+      <span class="index-header__meta" id="global-progress">0 de 16 frases completadas</span>
+    </div>
+
+    <div class="page-title-block">
+      <h1>Relaciona cada frase con su respuesta</h1>
+      <p class="lede">Selecciona una frase y elige una opción de «Respuestas posibles» (o arrastra la opción hasta la casilla). Después, pulsa «Corregir».</p>
+    </div>
+
+    <!-- Ejercicio 1 -->
+    <section class="exercise-section" id="exercise-1" aria-labelledby="ex1-heading">
+      <div class="exercise-header">
+        <div class="exercise-header__titles">
+          <h2 id="ex1-heading">Ejercicio 1: También o tampoco</h2>
+          <p class="exercise-instruction">Elige la respuesta para cada frase.</p>
+        </div>
+        <span class="status-tag" id="ex1-status-tag">0 / 8</span>
+      </div>
+
+      <div class="workspace-wrapper">
+        <div class="exercise-workspace">
+          <ol class="sentence-list" id="ex1-sentences"></ol>
+
+          <aside class="bank-panel" aria-labelledby="ex1-bank-title">
+            <h3 class="bank-panel__heading" id="ex1-bank-title">Respuestas posibles</h3>
+            <div class="bank-grid" id="ex1-bank"></div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="exercise-actions">
+        <button type="button" class="button" onclick="gradeExercise(1)">Corregir</button>
+        <button type="button" class="button button--secondary" onclick="resetExercise(1)">Reiniciar</button>
+      </div>
+
+      <div class="inset-result" id="ex1-result" role="status" aria-live="polite" hidden>
+        <p class="inset-result__title" id="ex1-result-title"></p>
+        <p class="inset-result__detail" id="ex1-result-detail"></p>
+      </div>
+    </section>
+
+    <!-- Ejercicio 2 -->
+    <section class="exercise-section" id="exercise-2" aria-labelledby="ex2-heading">
+      <div class="exercise-header">
+        <div class="exercise-header__titles">
+          <h2 id="ex2-heading">Ejercicio 2: Relaciona</h2>
+          <p class="exercise-instruction">Elige la respuesta para cada frase.</p>
+        </div>
+        <span class="status-tag" id="ex2-status-tag">0 / 8</span>
+      </div>
+
+      <div class="workspace-wrapper">
+        <div class="exercise-workspace">
+          <ol class="sentence-list" id="ex2-sentences"></ol>
+
+          <aside class="bank-panel" aria-labelledby="ex2-bank-title">
+            <h3 class="bank-panel__heading" id="ex2-bank-title">Respuestas posibles</h3>
+            <div class="bank-grid" id="ex2-bank"></div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="exercise-actions">
+        <button type="button" class="button" onclick="gradeExercise(2)">Corregir</button>
+        <button type="button" class="button button--secondary" onclick="resetExercise(2)">Reiniciar</button>
+      </div>
+
+      <div class="inset-result" id="ex2-result" role="status" aria-live="polite" hidden>
+        <p class="inset-result__title" id="ex2-result-title"></p>
+        <p class="inset-result__detail" id="ex2-result-detail"></p>
+      </div>
+    </section>
+
+    <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const EXERCISES = {
+      1: {
+        sentences: [
+          { id: 1, text: `Soy chileno.`, answer: `Yo también.` },
+          { id: 2, text: `No soy médico.`, answer: `Yo tampoco.` },
+          { id: 3, text: `Me gusta el café.`, answer: `A mí también.` },
+          { id: 4, text: `No me gusta el pescado.`, answer: `A mí tampoco.` },
+          { id: 5, text: `Mi esposa es española.`, answer: `La mía también.` },
+          { id: 6, text: `Mi marido es francés.`, answer: `El mío también.` },
+          { id: 7, text: `A mi madre no le gusta el té.`, answer: `A la mía sí.` },
+          { id: 8, text: `A mi padre le gusta el fútbol.`, answer: `Al mío no.` }
+        ],
+        options: [
+          `A mí tampoco.`,
+          `El mío también.`,
+          `A la mía sí.`,
+          `Al mío no.`,
+          `Yo también.`,
+          `Yo tampoco.`,
+          `A mí también.`,
+          `La mía también.`
+        ]
+      },
+      2: {
+        sentences: [
+          { id: 1, text: `Soy estudiante.`, answer: `Yo también.` },
+          { id: 2, text: `No tengo hermanos.`, answer: `Yo tampoco.` },
+          { id: 3, text: `Me gusta el chocolate.`, answer: `A mí también.` },
+          { id: 4, text: `No me gusta la lluvia.`, answer: `A mí tampoco.` },
+          { id: 5, text: `Mi novia es italiana.`, answer: `La mía también.` },
+          { id: 6, text: `Mi novio es alemán.`, answer: `El mío también.` },
+          { id: 7, text: `A mi madre no le gusta el cine.`, answer: `A la mía sí.` },
+          { id: 8, text: `A mi padre le gusta pescar.`, answer: `Al mío no.` }
+        ],
+        options: [
+          `El mío también.`,
+          `Yo también.`,
+          `A mí también.`,
+          `Yo tampoco.`,
+          `A mí tampoco.`,
+          `Al mío no.`,
+          `La mía también.`,
+          `A la mía sí.`
+        ]
+      }
+    };
+
+    const appState = {
+      1: {
+        selections: Array(8).fill(null),
+        activeSlot: 0,
+        graded: false
+      },
+      2: {
+        selections: Array(8).fill(null),
+        activeSlot: 0,
+        graded: false
+      }
+    };
+
+    let draggedItem = null;
+
+    function announce(message) {
+      const el = document.getElementById('live-announcer');
+      if (el) el.textContent = message;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            ex1: {
+              selections: appState[1].selections,
+              activeSlot: appState[1].activeSlot,
+              graded: appState[1].graded
+            },
+            ex2: {
+              selections: appState[2].selections,
+              activeSlot: appState[2].activeSlot,
+              graded: appState[2].graded
+            }
+          });
+        } catch (err) {
+          // Ignore persistence errors in offline preview
+        }
+      }
+    }
+
+    function applySavedState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      [1, 2].forEach(function(exId) {
+        const key = exId === 1 ? 'ex1' : 'ex2';
+        const src = saved[key];
+        if (!src || typeof src !== 'object') return;
+        if (Array.isArray(src.selections) && src.selections.length === 8) {
+          const validOptions = EXERCISES[exId].options;
+          appState[exId].selections = src.selections.map(function(val) {
+            return validOptions.includes(val) ? val : null;
+          });
+        }
+        if (typeof src.activeSlot === 'number' && src.activeSlot >= 0 && src.activeSlot < 8) {
+          appState[exId].activeSlot = src.activeSlot;
+        }
+        appState[exId].graded = Boolean(src.graded);
+      });
+    }
+
+    function findNextEmptySlot(exId, afterIndex) {
+      const selections = appState[exId].selections;
+      for (let i = afterIndex + 1; i < selections.length; i++) {
+        if (selections[i] === null) return i;
+      }
+      for (let i = 0; i < afterIndex; i++) {
+        if (selections[i] === null) return i;
+      }
+      return afterIndex;
+    }
+
+    function assignOption(exId, slotIndex, optionText) {
+      const state = appState[exId];
+      // Remove option from any other slot in the same exercise so each option maps cleanly
+      for (let i = 0; i < state.selections.length; i++) {
+        if (state.selections[i] === optionText) {
+          state.selections[i] = null;
+        }
+      }
+      state.selections[slotIndex] = optionText;
+      state.graded = false;
+      state.activeSlot = findNextEmptySlot(exId, slotIndex);
+      renderExercise(exId);
+      updateGlobalProgress();
+      announce(`Frase ${slotIndex + 1}: ${optionText}`);
+      persistState();
+    }
+
+    function clearSlot(exId, slotIndex) {
+      const state = appState[exId];
+      const removed = state.selections[slotIndex];
+      state.selections[slotIndex] = null;
+      state.activeSlot = slotIndex;
+      state.graded = false;
+      renderExercise(exId);
+      updateGlobalProgress();
+      if (removed) {
+        announce(`Respuesta quitada de la frase ${slotIndex + 1}`);
+      }
+      persistState();
+    }
+
+    function handleSlotClick(exId, slotIndex) {
+      const state = appState[exId];
+      if (state.selections[slotIndex] !== null) {
+        clearSlot(exId, slotIndex);
+      } else {
+        state.activeSlot = slotIndex;
+        renderExercise(exId);
+        persistState();
+      }
+    }
+
+    function handleOptionClick(exId, optionText) {
+      const state = appState[exId];
+      const existingIndex = state.selections.indexOf(optionText);
+      if (existingIndex !== -1) {
+        // Clicking an already assigned option returns it to the bank and selects that row
+        clearSlot(exId, existingIndex);
+        return;
+      }
+      const targetIndex = (state.activeSlot >= 0 && state.activeSlot < 8) ? state.activeSlot : 0;
+      assignOption(exId, targetIndex, optionText);
+    }
+
+    function gradeExercise(exId) {
+      const state = appState[exId];
+      state.graded = true;
+      renderExercise(exId);
+      updateGlobalProgress();
+
+      const sentences = EXERCISES[exId].sentences;
+      let correctCount = 0;
+      for (let i = 0; i < sentences.length; i++) {
+        if (state.selections[i] === sentences[i].answer) {
+          correctCount++;
+        }
+      }
+      announce(`Ejercicio ${exId}: ${correctCount} de 8 correctas.`);
+      persistState();
+    }
+
+    function resetExercise(exId) {
+      appState[exId].selections = Array(8).fill(null);
+      appState[exId].activeSlot = 0;
+      appState[exId].graded = false;
+      renderExercise(exId);
+      updateGlobalProgress();
+      announce(`Ejercicio ${exId} reiniciado.`);
+      persistState();
+    }
+
+    function createFeedbackIcon(isCorrect) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', '14');
+      svg.setAttribute('height', '14');
+      svg.setAttribute('viewBox', '0 0 16 16');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      if (isCorrect) {
+        path.setAttribute('d', 'M3 8.5L6.5 12L13 4.5');
+      } else {
+        path.setAttribute('d', 'M4 4L12 12M12 4L4 12');
+      }
+      path.setAttribute('stroke', 'currentColor');
+      path.setAttribute('stroke-width', '2.2');
+      path.setAttribute('stroke-linecap', 'square');
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function renderExercise(exId) {
+      const data = EXERCISES[exId];
+      const state = appState[exId];
+      const listEl = document.getElementById(`ex${exId}-sentences`);
+      const bankEl = document.getElementById(`ex${exId}-bank`);
+      const tagEl = document.getElementById(`ex${exId}-status-tag`);
+      const resultBox = document.getElementById(`ex${exId}-result`);
+      const resultTitle = document.getElementById(`ex${exId}-result-title`);
+      const resultDetail = document.getElementById(`ex${exId}-result-detail`);
+
+      if (!listEl || !bankEl || !tagEl || !resultBox || !resultTitle || !resultDetail) return;
+
+      listEl.innerHTML = '';
+      bankEl.innerHTML = '';
+
+      let filledCount = 0;
+      let correctCount = 0;
+
+      data.sentences.forEach(function(item, idx) {
+        const selected = state.selections[idx];
+        if (selected !== null) filledCount++;
+
+        const isCorrect = state.graded && selected === item.answer;
+        const isIncorrect = state.graded && selected !== null && selected !== item.answer;
+        const isMissing = state.graded && selected === null;
+
+        if (isCorrect) correctCount++;
+
+        const li = document.createElement('li');
+        li.className = 'sentence-row';
+        if (isCorrect) {
+          li.classList.add('sentence-row--correct');
+        } else if (isIncorrect) {
+          li.classList.add('sentence-row--incorrect');
+        } else if (isMissing) {
+          li.classList.add('sentence-row--missing');
+        } else if (state.activeSlot === idx) {
+          li.classList.add('sentence-row--active');
+        }
+
+        const badge = document.createElement('span');
+        badge.className = 'step-badge';
+        badge.textContent = String(item.id);
+
+        const textGroup = document.createElement('div');
+        textGroup.className = 'sentence-text-group';
+
+        const sentenceSpan = document.createElement('span');
+        sentenceSpan.className = 'sentence-text';
+        sentenceSpan.textContent = item.text;
+        textGroup.appendChild(sentenceSpan);
+
+        if (state.graded) {
+          const fb = document.createElement('span');
+          fb.className = 'row-feedback ' + (isCorrect ? 'row-feedback--correct' : 'row-feedback--incorrect');
+          fb.appendChild(createFeedbackIcon(isCorrect));
+          const fbText = document.createElement('span');
+          fbText.textContent = isCorrect ? 'Correcto' : (isMissing ? 'Sin responder' : 'Incorrecto');
+          fb.appendChild(fbText);
+          textGroup.appendChild(fb);
+        }
+
+        const slotBtn = document.createElement('button');
+        slotBtn.type = 'button';
+        slotBtn.className = 'match-slot';
+        if (selected !== null) {
+          slotBtn.classList.add('match-slot--filled');
+          slotBtn.setAttribute('aria-label', `Frase ${item.id}: ${item.text}. Respuesta seleccionada: ${selected}. Pulsa para quitar.`);
+        } else {
+          if (state.activeSlot === idx && !state.graded) {
+            slotBtn.classList.add('match-slot--active');
+          }
+          slotBtn.setAttribute('aria-label', `Frase ${item.id}: ${item.text}. Sin respuesta. Pulsa para seleccionar esta casilla.`);
+        }
+
+        const slotLabel = document.createElement('span');
+        slotLabel.textContent = selected !== null ? selected : 'Elige una respuesta';
+        slotBtn.appendChild(slotLabel);
+
+        if (selected !== null) {
+          const clearMark = document.createElement('span');
+          clearMark.className = 'match-slot__clear';
+          clearMark.setAttribute('aria-hidden', 'true');
+          clearMark.textContent = '×';
+          slotBtn.appendChild(clearMark);
+        }
+
+        slotBtn.addEventListener('click', function() {
+          handleSlotClick(exId, idx);
+        });
+
+        slotBtn.addEventListener('dragover', function(e) {
+          if (draggedItem && draggedItem.exId === exId) {
+            e.preventDefault();
+            slotBtn.classList.add('match-slot--dragover');
+          }
+        });
+
+        slotBtn.addEventListener('dragleave', function() {
+          slotBtn.classList.remove('match-slot--dragover');
+        });
+
+        slotBtn.addEventListener('drop', function(e) {
+          e.preventDefault();
+          slotBtn.classList.remove('match-slot--dragover');
+          if (draggedItem && draggedItem.exId === exId) {
+            assignOption(exId, idx, draggedItem.optionText);
+            draggedItem = null;
+          }
+        });
+
+        li.appendChild(badge);
+        li.appendChild(textGroup);
+        li.appendChild(slotBtn);
+        listEl.appendChild(li);
+      });
+
+      // Render option bank
+      data.options.forEach(function(optText) {
+        const assignedIndex = state.selections.indexOf(optText);
+        const isUsed = assignedIndex !== -1;
+
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'option-chip';
+        chip.draggable = true;
+        if (isUsed) {
+          chip.classList.add('option-chip--used');
+          chip.setAttribute('aria-label', `${optText} — asignada a la frase ${assignedIndex + 1}. Pulsa para quitar.`);
+        } else {
+          chip.setAttribute('aria-label', `${optText} — disponible. Pulsa para asignar a la frase ${state.activeSlot + 1}.`);
+        }
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = optText;
+        chip.appendChild(labelSpan);
+
+        if (isUsed) {
+          const numBadge = document.createElement('span');
+          numBadge.className = 'option-chip__assigned';
+          numBadge.textContent = String(assignedIndex + 1);
+          chip.appendChild(numBadge);
+        }
+
+        chip.addEventListener('click', function() {
+          handleOptionClick(exId, optText);
+        });
+
+        chip.addEventListener('dragstart', function(e) {
+          draggedItem = { exId: exId, optionText: optText };
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', optText);
+          }
+        });
+
+        chip.addEventListener('dragend', function() {
+          draggedItem = null;
+        });
+
+        bankEl.appendChild(chip);
+      });
+
+      // Update header status tag
+      tagEl.className = 'status-tag';
+      if (state.graded) {
+        tagEl.textContent = `${correctCount} / 8 correctas`;
+        if (correctCount === 8) {
+          tagEl.classList.add('status-tag--positive');
+        }
+      } else {
+        tagEl.textContent = `${filledCount} / 8`;
+      }
+
+      // Update result panel
+      if (state.graded) {
+        resultBox.hidden = false;
+        resultBox.className = 'inset-result';
+        if (correctCount === 8) {
+          resultBox.classList.add('inset-result--positive');
+          resultTitle.textContent = `Resultado: 8 de 8 correctas`;
+          resultDetail.textContent = `Todas las respuestas del ejercicio ${exId} son correctas.`;
+        } else {
+          resultBox.classList.add('inset-result--error');
+          resultTitle.textContent = `Resultado: ${correctCount} de 8 correctas`;
+          const remaining = 8 - filledCount;
+          if (remaining > 0) {
+            resultDetail.textContent = `Revisa las frases marcadas o completa las ${remaining} frases sin responder y vuelve a pulsar «Corregir».`;
+          } else {
+            resultDetail.textContent = `Revisa las frases marcadas como incorrectas, cambia las respuestas que necesites y vuelve a pulsar «Corregir».`;
+          }
+        }
+      } else {
+        resultBox.hidden = true;
+      }
+    }
+
+    function updateGlobalProgress() {
+      const progressEl = document.getElementById('global-progress');
+      if (!progressEl) return;
+      let totalFilled = 0;
+      [1, 2].forEach(function(exId) {
+        appState[exId].selections.forEach(function(val) {
+          if (val !== null) totalFilled++;
+        });
+      });
+      progressEl.textContent = `${totalFilled} de 16 frases completadas`;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          applySavedState(saved);
+        } catch (err) {
+          // Proceed with empty state if unavailable
+        }
+      }
+
+      renderExercise(1);
+      renderExercise(2);
+      updateGlobalProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
